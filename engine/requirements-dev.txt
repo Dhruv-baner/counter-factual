@@ -1,0 +1,6 @@
+# For running the tests and the local preview. Install from the repository root:
+#   pip install -r engine/requirements-dev.txt
+-r ../requirements.txt
+pytest
+httpx
+uvicorn

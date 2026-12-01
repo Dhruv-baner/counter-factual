@@ -1,0 +1,26 @@
+# Runtime dependencies for the analysis engine and the optional upload service.
+# maketables and seaborn are imported by pyfixest only for features this project never uses
+# (publication tables, one plotting helper). Two empty, clearly labelled stand-ins keep the
+# serverless bundle far below the size limit. See README for details.
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+pyfixest==0.70.0
+within-py==0.4.0
+formulaic==1.2.2
+narwhals==2.30.0
+joblib==1.6.0
+tqdm==4.70.1
+tabulate==0.10.0
+# Web framework: Vercel detects FastAPI from these lines and runs app.py
+annotated-types==0.8.0
+anyio==4.16.0
+fastapi==0.165.0
+idna==3.20
+pydantic==2.14.4
+pydantic-core==2.50.5
+starlette==1.10.0
+typing-inspection==0.4.5
+typing-extensions==4.16.0
+./wheels/maketables-0.1.4-py3-none-any.whl
+./wheels/seaborn-0.13.2-py3-none-any.whl

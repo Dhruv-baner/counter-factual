@@ -1,0 +1,93 @@
+{
+  "clean": {
+    "n_seeds": 80,
+    "ci_coverage": 0.9625,
+    "bias_robust": -0.018929630781267397,
+    "bias_twfe": -0.0175618261593955,
+    "twfe_flagged_misleading": 0.0,
+    "pretrend_fail": 0.0875,
+    "pretrend_not_pass": 0.1625,
+    "placebo_fail": 0.05,
+    "verdicts": {
+      "direction_holds": 0.863,
+      "assumption_problem": 0.125,
+      "direction_fragile": 0.013
+    },
+    "sensitivity_range_covers_truth": 0.9125,
+    "direction_holds_but_ci_misses_truth": 0.025,
+    "unflagged_but_ci_misses_truth": 0.025,
+    "unflagged_miss_rescued_by_sensitivity": 1.0
+  },
+  "autocorr": {
+    "n_seeds": 80,
+    "ci_coverage": 0.9625,
+    "bias_robust": 0.0019458424391248356,
+    "bias_twfe": -6.556143648075996e-05,
+    "twfe_flagged_misleading": 0.0,
+    "pretrend_fail": 0.125,
+    "pretrend_not_pass": 0.2125,
+    "placebo_fail": 0.075,
+    "verdicts": {
+      "direction_holds": 0.75,
+      "assumption_problem": 0.2,
+      "direction_fragile": 0.05
+    },
+    "sensitivity_range_covers_truth": 0.875,
+    "direction_holds_but_ci_misses_truth": 0.0125,
+    "unflagged_but_ci_misses_truth": 0.0125,
+    "unflagged_miss_rescued_by_sensitivity": 1.0
+  },
+  "mild_drift": {
+    "n_seeds": 80,
+    "ci_coverage": 0.1125,
+    "bias_robust": 0.24933229406805432,
+    "bias_twfe": 0.2199013081515142,
+    "twfe_flagged_misleading": 0.0625,
+    "pretrend_fail": 0.5125,
+    "pretrend_not_pass": 0.575,
+    "placebo_fail": 0.475,
+    "verdicts": {
+      "assumption_problem": 0.625,
+      "direction_holds": 0.375
+    },
+    "sensitivity_range_covers_truth": 0.9125,
+    "direction_holds_but_ci_misses_truth": 0.325,
+    "unflagged_but_ci_misses_truth": 0.325,
+    "unflagged_miss_rescued_by_sensitivity": 0.9230769230769231
+  },
+  "strong_drift": {
+    "n_seeds": 80,
+    "ci_coverage": 0.0,
+    "bias_robust": 0.7191281645519577,
+    "bias_twfe": 0.6280695005456008,
+    "twfe_flagged_misleading": 0.6,
+    "pretrend_fail": 1.0,
+    "pretrend_not_pass": 1.0,
+    "placebo_fail": 1.0,
+    "verdicts": {
+      "assumption_problem": 1.0
+    },
+    "sensitivity_range_covers_truth": 0.8875,
+    "direction_holds_but_ci_misses_truth": 0.0,
+    "unflagged_but_ci_misses_truth": 0.0,
+    "unflagged_miss_rescued_by_sensitivity": null
+  },
+  "heterogeneous": {
+    "n_seeds": 80,
+    "ci_coverage": 1.0,
+    "bias_robust": 0.0001634836733595435,
+    "bias_twfe": -0.323806141578545,
+    "twfe_flagged_misleading": 1.0,
+    "pretrend_fail": 0.0625,
+    "pretrend_not_pass": 0.075,
+    "placebo_fail": 0.075,
+    "verdicts": {
+      "direction_holds": 0.887,
+      "assumption_problem": 0.113
+    },
+    "sensitivity_range_covers_truth": 0.95,
+    "direction_holds_but_ci_misses_truth": 0.0,
+    "unflagged_but_ci_misses_truth": 0.0,
+    "unflagged_miss_rescued_by_sensitivity": null
+  }
+}

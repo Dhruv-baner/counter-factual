@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counterfactual: did the policy work, and how sure are we?</title>
+<meta name="description" content="Estimate what a policy changed, test whether a hidden trend could explain it, and see how far to trust the answer.">
+<link rel="preload" href="fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-franklin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./">Counterfactual</a>
+    <nav id="tabs" aria-label="Examples"></nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <noscript><p class="note">This page needs JavaScript to draw its charts.</p></noscript>
+
+  <section class="intro">
+    <h1 id="question"></h1>
+    <p id="context" class="lede"></p>
+  </section>
+
+  <section id="guess" class="block">
+    <h2>Make a guess first</h2>
+    <p id="guess-prompt"></p>
+    <label for="guess-range" class="guess-label"><strong id="guess-value"></strong></label>
+    <input type="range" id="guess-range" class="range">
+    <div class="ends"><span id="guess-min"></span><span id="guess-max"></span></div>
+    <p class="actions">
+      <button class="btn" id="reveal">Show the result</button>
+      <button class="link" id="skip">Skip the guess</button>
+    </p>
+  </section>
+
+  <div id="result" hidden>
+    <section class="answer" aria-live="polite">
+      <p class="answer-text"><strong id="verdict"></strong> <span id="answer"></span></p>
+      <p class="reveal-line" id="reveal-line"></p>
+    </section>
+
+    <section class="block">
+      <h2>What happened, and what we would expect</h2>
+      <p class="caption" id="chart-caption"></p>
+      <div id="chart" class="chart"></div>
+    </section>
+
+    <section class="block">
+      <h2>Could a hidden trend explain this?</h2>
+      <p id="drift-intro"></p>
+      <div class="drift" id="drift">
+        <div class="drift-track">
+          <div class="baseline"></div>
+          <div class="zone" id="zone"></div>
+          <div class="tick" id="tick-break"><div class="mark"></div><span class="above" id="tick-break-label"></span></div>
+          <div class="tick" id="tick-obs"><div class="mark"></div><span class="below" id="tick-obs-label"></span></div>
+          <input type="range" id="drift-range" aria-label="Hidden drift per year">
+        </div>
+        <div class="ends"><span id="drift-min"></span><span id="drift-max"></span></div>
+      </div>
+      <p class="legend"><span class="swatch"></span> Drifts the data from before the policy cannot rule out</p>
+      <p class="readout" id="drift-readout" aria-live="polite"></p>
+      <p id="drift-compat"></p>
+      <p class="actions">
+        <button class="link" id="jump-break">Show where the effect disappears</button>
+        <button class="link" id="reset-drift">Reset to no drift</button>
+      </p>
+      <p id="range-summary"></p>
+    </section>
+
+    <section class="block">
+      <h2>Did the data pass the basic checks?</h2>
+      <div id="checks"></div>
+      <p class="note">Passing a check does not prove the groups would have moved together. The checks can miss small drifts, which is why the slider above matters.</p>
+    </section>
+
+    <section class="block" id="fool-section" hidden>
+      <h2>Try to fool the tool</h2>
+      <p>Add a hidden drift to the real data, then see whether the checks notice.</p>
+      <label for="fool-range" class="guess-label"><strong id="fool-value"></strong></label>
+      <input type="range" id="fool-range" class="range" min="0" max="4" step="1">
+      <div class="steps"><span>0%</span><span>1%</span><span>2%</span><span>3%</span><span>4%</span></div>
+      <div id="fool-out" aria-live="polite"></div>
+      <p class="note" id="fool-note"></p>
+    </section>
+
+    <section class="block">
+      <h2>What this cannot tell you</h2>
+      <p>The tool can only check what shows up in the data. It cannot see another policy that started at the same time, people changing their behaviour before a rule took effect, or effects that spill across borders. Those need knowledge of the case, not more statistics.</p>
+    </section>
+
+    <section class="block">
+      <h2>How well does it work?</h2>
+      <p id="validation-intro"></p>
+      <div class="scroll"><table id="validation"></table></div>
+      <p class="note" id="validation-note"></p>
+    </section>
+
+    <section class="block">
+      <details id="analyst">
+        <summary>Show analyst detail</summary>
+        <div id="analyst-body"></div>
+      </details>
+    </section>
+  </div>
+
+  <section id="upload" class="block" hidden>
+    <h2>Choose a file</h2>
+    <p id="service-status" class="note" hidden></p>
+    <p class="note">A CSV table with one row per unit and period, up to 4 MB. Your file is used to produce the answer and is not saved by this tool.</p>
+    <p class="actions">
+      <input type="file" id="file" accept=".csv,text/csv" aria-label="Choose a CSV file">
+      <button class="link" id="use-sample">Use the sample file</button>
+    </p>
+    <p id="file-info"></p>
+    <p id="upload-status" class="status-line" aria-live="polite"></p>
+
+    <div id="mapping" hidden>
+      <h2>Check the columns</h2>
+      <p id="map-source" class="note"></p>
+      <div class="fields">
+        <div class="field"><label for="map-unit">Unit: who or what is observed</label><select id="map-unit"></select></div>
+        <div class="field"><label for="map-time">Time: when it is observed</label><select id="map-time"></select></div>
+        <div class="field"><label for="map-outcome">Outcome: what you measure</label><select id="map-outcome"></select></div>
+        <div class="field"><label for="map-treat">Policy: the column that shows it</label><select id="map-treat"></select></div>
+      </div>
+      <fieldset class="kind">
+        <legend>The policy column shows</legend>
+        <label><input type="radio" name="treat-kind" value="first_year"> The period each unit started the policy (blank or 0 if never)</label>
+        <label><input type="radio" name="treat-kind" value="binary"> 1 while the policy is on, 0 while it is off</label>
+      </fieldset>
+      <label class="option"><input type="checkbox" id="opt-log"> Analyse in logs, so effects read as percentages</label>
+      <details class="names">
+        <summary>Rename things for the page (optional)</summary>
+        <div class="fields">
+          <div class="field"><label for="name-outcome">What the outcome is called</label><input type="text" id="name-outcome" maxlength="40" placeholder="average price"></div>
+          <div class="field"><label for="name-policy">What the policy is called</label><input type="text" id="name-policy" maxlength="40" placeholder="the price cap"></div>
+          <div class="field"><label for="name-entity">What the units are called (plural)</label><input type="text" id="name-entity" maxlength="30" placeholder="regions"></div>
+          <div class="field"><label for="name-period">What one time step is called</label><input type="text" id="name-period" maxlength="20" placeholder="year"></div>
+        </div>
+      </details>
+      <p class="actions"><button class="btn" id="run-upload">Check and run</button></p>
+    </div>
+
+    <div id="data-checks" hidden>
+      <h2>What I found in your data</h2>
+      <div id="data-check-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>Counterfactual</strong> was built by Dhruv. <span id="repo-link"></span></p>
+    <p class="note">Castle Doctrine data comes from the replication files of Scott Cunningham's Causal Inference: The Mixtape. The simulated example is generated by the code in the repository.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
